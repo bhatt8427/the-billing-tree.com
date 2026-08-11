@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Call - The Billing Tree</title>
+  <!-- FAVICONS -->
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="shortcut icon" href="./favicon.ico">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" />
+  <link rel="stylesheet" href="./index.css" />
+  <style>
+    body {
+      font-family: 'Lato', sans-serif;
+      background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Override container z-index to sit above leaves */
+    .home-container1 {
+      position: relative;
+      z-index: 10;
+      background: transparent !important;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .book-call-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 20px 40px;
+      /* Top padding for fixed header */
+    }
+
+    .book-call-card {
+      width: 100%;
+      max-width: 800px;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(18, 40, 33, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      padding: 32px 40px;
+      position: relative;
+    }
+
+    .book-call-card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #122821;
+      text-align: center;
+      margin: 0 0 8px 0;
+    }
+
+    .book-call-card p.subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 20px;
+      row-gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      /* For error positioning if needed later */
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #344054;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #d0d5dd;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #101828;
+      transition: all 0.2s ease;
+      font-family: 'Lato', sans-serif;
+      box-sizing: border-box;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #408770;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(64, 135, 112, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button[type="submit"] {
+      grid-column: span 2;
+      background: #122821;
+      color: white;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 8px;
+    }
+
+    button[type="submit"]:hover {
+      background: #408770;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(18, 40, 33, 0.2);
+    }
+
+    #bookCallMessage {
+      grid-column: span 2;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      padding: 10px;
+    }
+
+    /* Fix excessive scrolling by clamping animation height on this short page */
+    .falling-leaves-container {
+      height: 100vh !important;
+      position: fixed !important;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 650px) {
+      .book-call-wrapper {
+        padding-top: 80px;
+      }
+
+      .book-call-card {
+        padding: 24px 20px;
+      }
+
+      form {
+        grid-template-columns: 1fr;
+        row-gap: 16px;
+      }
+
+      .full-width,
+      button[type="submit"],
+      #bookCallMessage {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- The falling leaves container is now handled globally via index.css -->
+  <div class="falling-leaves-container" aria-hidden="true">
+    <!-- Leaves content replicated from index.css logic if needed, 
+          but index.css handles the container. We need the HTML elements though. -->
+    <!-- Row 1 -->
+    <div class="leaf" style="left: 5%; animation: leaf-sway 18s linear infinite; animation-delay: -2s;">🍃</div>
+    <div class="leaf" style="left: 15%; animation: leaf-fall 24s linear infinite; animation-delay: -8s;">🍂</div>
+    <div class="leaf" style="left: 25%; animation: leaf-sway 20s linear infinite; animation-delay: -5s;">🌿</div>
+    <div class="leaf" style="left: 35%; animation: leaf-fall 22s linear infinite; animation-delay: -12s;">🌾</div>
+    <div class="leaf" style="left: 45%; animation: leaf-windy 25s ease-in-out infinite; animation-delay: -3s;">🍃</div>
+    <div class="leaf" style="left: 55%; animation: leaf-sway 19s linear infinite; animation-delay: -15s;">🍂</div>
+    <div class="leaf" style="left: 65%; animation: leaf-fall 28s linear infinite; animation-delay: -10s;">🌿</div>
+    <div class="leaf" style="left: 75%; animation: leaf-windy 23s ease-out infinite; animation-delay: -6s;">🌾</div>
+    <div class="leaf" style="left: 85%; animation: leaf-sway 21s linear infinite; animation-delay: -9s;">🍃</div>
+    <div class="leaf" style="left: 95%; animation: leaf-fall 26s linear infinite; animation-delay: -4s;">🍂</div>
+    <!-- Row 2 -->
+    <div class="leaf" style="left: 10%; animation: leaf-sway 29s linear infinite; animation-delay: -14s;">🌿</div>
+    <div class="leaf" style="left: 40%; animation: leaf-fall 32s linear infinite; animation-delay: -7s;">🌾</div>
+    <div class="leaf" style="left: 70%; animation: leaf-windy 30s linear infinite; animation-delay: -11s;">🍂</div>
+  </div>
+
+  <div class="home-container1">
+    <header class="home-header1">
+      <div class="home-navbar-interactive">
+        <div class="home-branding1">
+          <a href="index.html" class="home-logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+            <img src="./Img/Logo01.png" alt="The Billing Tree Logo" style="height: 45px; width: auto; object-fit: contain;">
+            <span class="home-text10" style="margin-top: 0; display: block;">The Billing Tree</span>
+          </a>
+        </div>
+
+        <nav class="home-desktop-menu">
+          <div class="home-links1">
+            <a href="index.html" class="home-button1 button">Home</a>
+            <div class="dropdown">
+              <button class="home-button1 button dropbtn">Services</button>
+              <div class="dropdown-content">
+                <a href="frontend.html">Front End</a>
+                <a href="midcycle.html">Mid Cycle</a>
+                <a href="backend.html">Back End</a>
+                <a href="RCM traning.html">RCM Traning</a>
+                        <a href="credentialing.html">Credentialing</a>
+              </div>
+            </div>
+            <a href="index.html#contact" class="home-button1 button">Contact</a>
+            <a href="index.html#ai-consulting" class="home-button1 button">AI Consulting</a>
+            <a href="quote.html" class="home-button2 button">Get a fast quote</a>
+            <div class="header-social-links">
+              <a href="https://www.instagram.com/billing.tree?igsh=eWh0Mmk2c3dkZzlp" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="https://www.linkedin.com/company/thebillingtree/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>          </div>
+        </nav>
+        <!-- mobile hamburger (visible via CSS at small widths) -->
+        <button class="home-burger-menu" id="mobile-menu-open" aria-label="Open menu">
+          <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect y="0" width="20" height="2" rx="1" fill="#122821" />
+            <rect y="6" width="20" height="2" rx="1" fill="#122821" />
+            <rect y="12" width="20" height="2" rx="1" fill="#122821" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile menu (slides in) -->
+    <div class="home-mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="home-top">
+        <div class="home-branding2">
+          <a href="index.html" class="home-logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+            <img src="./Img/Logo01.png" alt="The Billing Tree Logo" style="height: 45px; width: auto; object-fit: contain;">
+            <span class="home-text10" style="margin-top: 0; display: block;">The Billing Tree</span>
+          </a>
+        </div>
+        <div class="home-menu-close">
+          <button id="mobile-menu-close" aria-label="Close menu">✕</button>
+        </div>
+      </div>
+      <nav class="mobile-links">
+        <a href="index.html" class="home-button1 button">Home</a>
+        <div class="dropdown">
+          <button class="home-button1 button dropbtn">Services</button>
+          <div class="dropdown-content">
+            <a href="frontend.html">Front End</a>
+            <a href="midcycle.html">Mid Cycle</a>
+            <a href="backend.html">Back End</a>
+            <a href="RCM traning.html">RCM Traning</a>
+                        <a href="credentialing.html">Credentialing</a>
+          </div>
+        </div>
+        <a href="index.html#contact" class="home-button1 button">Contact</a>
+        <a href="index.html#ai-consulting" class="home-button1 button">AI Consulting</a>
+        <a href="quote.html" class="home-button2 button">Get a fast quote</a>
+        <a href="book-call.html" class="home-button1 button">Book a Call</a>
+        <div class="header-social-links" style="margin-top: 15px; justify-content: center; margin-left: 0;">
+          <a href="https://www.instagram.com/billing.tree?igsh=eWh0Mmk2c3dkZzlp" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://www.linkedin.com/company/thebillingtree/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+        </div>      </nav>
+    </div>
+
+    <div class="book-call-wrapper">
+      <section class="book-call-card">
+        <h1>Book a Call</h1>
+        <p class="subtitle">Schedule a consultation with our experts.</p>
+
+        <form id="book-call-form" action="https://formspree.io/f/movbgdal" method="POST">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" required />
+          </div>
+
+          <div class="form-group">
+            <label>Practice Name</label>
+            <input type="text" name="practice_name" required />
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" id="email" placeholder="example@domain.com" required />
+          </div>
+
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" name="phone" id="phone" pattern="\d{10}" maxlength="10" placeholder="1234567890"
+              required />
+          </div>
+
+          <div class="form-group">
+            <label>Specialty</label>
+            <input type="text" name="specialty" />
+          </div>
+
+          <div class="form-group">
+            <label>Services Needed</label>
+            <input type="text" name="services_needed" />
+          </div>
+
+          <div class="form-group full-width">
+            <label>Preferred Contact Method</label>
+            <select name="contact_method">
+              <option value="phone">Phone</option>
+              <option value="email">Email</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Notes</label>
+            <textarea name="notes" placeholder="Tell us more about your needs..."></textarea>
+          </div>
+
+          <button type="submit">Submit Request</button>
+          <div id="bookCallMessage" style="display:none;"></div>
+        </form>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const form = document.getElementById('book-call-form');
+        const email = form.querySelector('input[name="email"]');
+        const phone = form.querySelector('input[name="phone"]');
+        const msg = document.getElementById('bookCallMessage');
+
+        function show(text, color, bgColor) {
+          msg.style.display = 'block';
+          msg.style.color = color;
+          msg.style.backgroundColor = bgColor;
+          msg.textContent = text;
+        }
+        // sanitize phone input as user types
+        phone.addEventListener('input', () => { phone.value = phone.value.replace(/\D/g, '').slice(0, 10); });
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          msg.style.display = 'none';
+          const emailVal = (email.value || '').trim();
+          const phoneVal = (phone.value || '').replace(/\D/g, '').slice(0, 10);
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (!emailPattern.test(emailVal)) {
+            show('Please enter a valid email address.', '#721c24', '#f8d7da');
+            return;
+          }
+          if (phoneVal.length !== 10) {
+            show('Please enter a valid 10-digit phone number.', '#721c24', '#f8d7da');
+            return;
+          }
+
+          // ensure cleaned phone is set
+          phone.value = phoneVal;
+
+          const formData = new FormData(form);
+          try {
+            const res = await fetch(form.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+            if (res.ok) {
+              show('Thanks — we will contact you shortly.', '#155724', '#d4edda');
+              form.reset();
+            } else {
+              show('Submission failed — please try again.', '#721c24', '#f8d7da');
+            }
+          } catch (err) {
+            show('Network error — please try later.', '#721c24', '#f8d7da');
+          }
+        });
+      })();
+
+      // Mobile Menu Logic
+      (function () {
+        const openBtn = document.getElementById('mobile-menu-open');
+        const closeBtn = document.getElementById('mobile-menu-close');
+        const mobile = document.getElementById('mobile-menu');
+
+        if (!mobile) return;
+
+        function open() { mobile.classList.add('open'); mobile.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+        function close() { mobile.classList.remove('open'); mobile.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+
+        openBtn && openBtn.addEventListener('click', open);
+        closeBtn && closeBtn.addEventListener('click', close);
+
+        const dropdown = mobile.querySelector('.dropdown');
+        const dropbtn = dropdown ? dropdown.querySelector('.dropbtn') : null;
+        if (dropbtn) {
+          dropbtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropdown.classList.toggle('open');
+          });
+        }
+
+        mobile.querySelectorAll('a').forEach(a => {
+          if (!a.classList.contains('dropbtn')) {
+            a.addEventListener('click', close);
+          }
+        });
+
+        mobile.addEventListener('click', (e) => { if (e.target === mobile) close(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+      })();
+    </script>
+
+  </div>
+    <!-- Custom Cursor -->
+  <div id="custom-cursor"></div>
+  <!-- UI/UX Improvements Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const header = document.querySelector('.home-header1');
+      if (header) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 50) header.classList.add('header-scrolled');
+          else header.classList.remove('header-scrolled');
+        });
+      }
+      const validateInput = (input) => {
+        const type = input.getAttribute('type');
+        let isValid = false;
+        const val = input.value.trim();
+        if (val === '') { input.classList.remove('input-valid', 'input-invalid'); return; }
+        if (type === 'email') { isValid = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(val); } 
+        else if (type === 'tel') { isValid = /^\d{10}$/.test(val.replace(/\D/g, '')); } 
+        else { return; }
+        if (isValid) { input.classList.add('input-valid'); input.classList.remove('input-invalid'); } 
+        else { input.classList.add('input-invalid'); input.classList.remove('input-valid'); }
+      };
+      const inputs = document.querySelectorAll('input[type="email"], input[type="tel"]');
+      inputs.forEach(input => {
+        input.addEventListener('input', () => validateInput(input));
+        input.addEventListener('blur', () => validateInput(input));
+      });
+      const cursor = document.getElementById('custom-cursor');
+      if (cursor && window.matchMedia("(pointer: fine)").matches) {
+        document.addEventListener('mousemove', e => {
+          cursor.style.left = e.clientX + 'px';
+          cursor.style.top = e.clientY + 'px';
+        });
+        document.querySelectorAll('a, button, input, select, textarea, .stat-number').forEach(el => {
+          el.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
+          el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
+        });
+      }
+      const parallaxElements = document.querySelectorAll('[data-parallax]');
+      if (parallaxElements.length > 0) {
+        window.addEventListener('scroll', () => {
+          const scrollY = window.scrollY;
+          parallaxElements.forEach(el => {
+            const speed = parseFloat(el.getAttribute('data-parallax'));
+            el.style.transform = 'translateY(' + (scrollY * speed) + 'px)';
+          });
+        });
+      }
+      const observerOptions = { root: null, rootMargin: '-30px 0px -30px 0px', threshold: 0.15 };
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            if (entry.target.classList.contains('home-improve')) {
+              const treePath = entry.target.querySelector('.growing-tree-path');
+              if (treePath) treePath.classList.add('grown');
+            }
+            if (entry.target.classList.contains('count-up')) {
+              const targetStr = entry.target.getAttribute('data-target');
+              const target = parseInt(targetStr, 10);
+              const suffix = entry.target.getAttribute('data-suffix') || '';
+              let count = 0;
+              const duration = 2000;
+              const increment = target / (duration / 16);
+              const timer = setInterval(() => {
+                count += increment;
+                if (count >= target) { count = target; clearInterval(timer); }
+                entry.target.innerText = Math.floor(count) + suffix;
+              }, 16);
+              entry.target.classList.remove('count-up');
+            }
+          }
+        });
+      }, observerOptions);
+      const improveSection = document.querySelector('.home-improve');
+      if (improveSection) observer.observe(improveSection);
+      // Delay observation until page is fully rendered and user starts scrolling
+      setTimeout(() => {
+        document.querySelectorAll('.count-up').forEach(el => observer.observe(el));
+      }, 500);
+    });
+  </script>
+</body>
+
+</html>
+
+
+
+
+
