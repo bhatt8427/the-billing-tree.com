@@ -228,7 +228,7 @@
                 <a href="frontend.html">Front End</a>
                 <a href="midcycle.html">Mid Cycle</a>
                 <a href="backend.html">Back End</a>
-                <a href="RCM traning.html">RCM Traning</a>
+                <a href="RCM traning.html">RCM Training</a>
                         <a href="credentialing.html">Credentialing</a>
               </div>
             </div>
@@ -276,7 +276,7 @@
             <a href="frontend.html">Front End</a>
             <a href="midcycle.html">Mid Cycle</a>
             <a href="backend.html">Back End</a>
-            <a href="RCM traning.html">RCM Traning</a>
+            <a href="RCM traning.html">RCM Training</a>
                         <a href="credentialing.html">Credentialing</a>
           </div>
         </div>
@@ -301,47 +301,47 @@
 
         <form id="book-call-form" action="https://formspree.io/f/movbgdal" method="POST">
           <div class="form-group">
-            <label>Name</label>
-            <input type="text" name="name" required />
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required />
           </div>
 
           <div class="form-group">
-            <label>Practice Name</label>
-            <input type="text" name="practice_name" required />
+            <label for="practice_name">Practice Name</label>
+            <input type="text" id="practice_name" name="practice_name" required />
           </div>
 
           <div class="form-group">
-            <label>Email</label>
+            <label for="email">Email</label>
             <input type="email" name="email" id="email" placeholder="example@domain.com" required />
           </div>
 
           <div class="form-group">
-            <label>Phone</label>
+            <label for="phone">Phone</label>
             <input type="tel" name="phone" id="phone" pattern="\d{10}" maxlength="10" placeholder="1234567890"
               required />
           </div>
 
           <div class="form-group">
-            <label>Specialty</label>
-            <input type="text" name="specialty" />
+            <label for="specialty">Specialty</label>
+            <input type="text" id="specialty" name="specialty" />
           </div>
 
           <div class="form-group">
-            <label>Services Needed</label>
-            <input type="text" name="services_needed" />
+            <label for="services_needed">Services Needed</label>
+            <input type="text" id="services_needed" name="services_needed" />
           </div>
 
           <div class="form-group full-width">
-            <label>Preferred Contact Method</label>
-            <select name="contact_method">
+            <label for="contact_method">Preferred Contact Method</label>
+            <select id="contact_method" name="contact_method">
               <option value="phone">Phone</option>
               <option value="email">Email</option>
             </select>
           </div>
 
           <div class="form-group full-width">
-            <label>Notes</label>
-            <textarea name="notes" placeholder="Tell us more about your needs..."></textarea>
+            <label for="notes">Notes</label>
+            <textarea id="notes" name="notes" placeholder="Tell us more about your needs..."></textarea>
           </div>
 
           <button type="submit">Submit Request</button>

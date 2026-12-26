@@ -1550,7 +1550,8 @@
 .home-content2 {
   gap: var(--dl-layout-space-fourunits);
   width: 100%;
-  height: 487px;
+  min-height: 487px;
+  height: auto;
   display: flex;
   overflow-x: hidden;
   align-items: center;
@@ -1911,6 +1912,7 @@
   letter-spacing: -0.02em;
   background: linear-gradient(to right, #fff, #bcebc4);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 8px;
 }
@@ -2265,7 +2267,7 @@
 
 @media(max-width: 991px) {
   .home-navbar-interactive {
-    width: 981px;
+    width: 100%;
     height: 96px;
     padding-left: var(--dl-layout-space-oneandhalfunits);
     padding-right: var(--dl-layout-space-threeunits);
@@ -2335,7 +2337,7 @@
   }
 
   .home-content2 {
-    height: 549px;
+    height: auto;
     flex-direction: column;
   }
 
@@ -2344,8 +2346,10 @@
   }
 
   .home-image6 {
-    width: 983px;
-    height: 203px;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 
   .home-services {
@@ -2382,8 +2386,9 @@
   }
 
   .home-container4 {
-    width: 927px;
-    height: 341px;
+    width: 100%;
+    height: auto;
+    min-height: 341px;
   }
 
   .home-mission2 {
@@ -2481,7 +2486,7 @@
   }
 
   .home-content2 {
-    height: 541px;
+    height: auto;
     margin-top: 0px;
   }
 
@@ -2494,8 +2499,9 @@
   }
 
   .home-image6 {
-    width: 706px;
-    height: 190px;
+    width: 100%;
+    height: auto;
+    max-height: 300px;
   }
 
   .home-text35 {
@@ -2590,8 +2596,9 @@ input.input-invalid {
   }
 
   .home-image6 {
-    width: 371px;
-    height: 140px;
+    width: 100%;
+    height: auto;
+    max-height: 240px;
   }
 
   .home-row1 {
@@ -2603,8 +2610,8 @@ input.input-invalid {
   }
 
   .home-text35 {
-    width: 421px;
-    height: 49px;
+    width: 100%;
+    height: auto;
   }
 
   .home-container4 {
@@ -2946,7 +2953,13 @@ input.input-invalid {
 .thq-grid-6 {
   display: flex;
   flex-wrap: nowrap;
-  animation: scrollLogos 60s linear infinite;
+  width: max-content;
+  gap: 48px;
+  animation: scrollLogos 40s linear infinite;
+}
+
+.logos1-container1 {
+  overflow: hidden;
 }
 
 @media (max-width: 768px) {
@@ -2971,7 +2984,7 @@ input.input-invalid {
   }
 
   100% {
-    transform: translateX(-100%);
+    transform: translateX(-50%);
   }
 }
 
@@ -3188,12 +3201,13 @@ input.input-invalid {
 }
 
 .dropdown:hover .dropbtn {
-  color: #28a745;
+  background: linear-gradient(90deg, #BF4408, #E65103);
+  color: #fff;
 }
 
 /* Contact Box */
 .modal {
-  display: block;
+  display: none;
   position: absolute;
   bottom: 20px;
   right: 20px;
@@ -3410,11 +3424,12 @@ input.input-invalid {
 /* Mobile Dropdown Fix */
 .mobile-links .dropdown-content {
   display: none !important;
+  position: static !important;
   background-color: #f9f9f9 !important;
   border-radius: 12px !important;
   padding: 8px !important;
-  margin-top: -8px !important;
-  margin-bottom: 16px !important;
+  margin-top: 8px !important;
+  margin-bottom: 4px !important;
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.06) !important;
   width: 100% !important;
 }

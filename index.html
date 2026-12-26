@@ -303,7 +303,7 @@
                 <a href="frontend.html">Front End</a>
                 <a href="midcycle.html">Mid Cycle</a>
                 <a href="backend.html">Back End</a>
-                <a href="RCM traning.html">RCM Traning</a>
+                <a href="RCM traning.html">RCM Training</a>
                 <a href="credentialing.html">Credentialing</a>
               </div>
             </div>
@@ -352,7 +352,7 @@
             <a href="frontend.html">Front End</a>
             <a href="midcycle.html">Mid Cycle</a>
             <a href="backend.html">Back End</a>
-            <a href="RCM traning.html">RCM Traning</a>
+            <a href="RCM traning.html">RCM Training</a>
             <a href="credentialing.html">Credentialing</a>
           </div>
         </div>
@@ -955,77 +955,105 @@
 
     <script>
       // Contact Box
-      const modal = document.getElementById('contact-modal');
-
-      // Show when footer is in view
-      window.addEventListener('scroll', function () {
+      document.addEventListener('DOMContentLoaded', function () {
+        const modal = document.getElementById('contact-modal');
         const footer = document.querySelector('.footer-footer');
-        const rect = footer.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
-          modal.style.display = 'block';
-        }
-      });
-
-      // Check on load
-      const footer = document.querySelector('.footer-footer');
-      const rect = footer.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        modal.style.display = 'block';
-      }
-
-      // Contact Form Validation
-      const modalEmailInput = document.getElementById('modal-email');
-      const modalEmailError = document.getElementById('modal-email-error');
-      const modalPhoneInput = document.getElementById('modal-phone');
-      const modalPhoneError = document.getElementById('modal-phone-error');
-
-      modalEmailInput.addEventListener('blur', () => {
+        const contactForm = document.getElementById('contact-form');
+        const contactMessage = document.getElementById('contact-message');
+        const modalEmailInput = document.getElementById('modal-email');
+        const modalEmailError = document.getElementById('modal-email-error');
+        const modalPhoneInput = document.getElementById('modal-phone');
+        const modalPhoneError = document.getElementById('modal-phone-error');
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailPattern.test(modalEmailInput.value)) {
-          modalEmailError.style.display = 'inline';
-        } else {
-          modalEmailError.style.display = 'none';
-        }
-      });
 
-      modalPhoneInput.addEventListener('input', () => {
-        const phoneValue = modalPhoneInput.value.replace(/\D/g, '');
-        modalPhoneInput.value = phoneValue;
-        if (phoneValue.length > 10) {
-          modalPhoneInput.value = phoneValue.slice(0, 10);
+        function updateModalVisibility() {
+          if (!modal || !footer) return;
+          const rect = footer.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) {
+            modal.style.display = 'block';
+          }
         }
-      });
 
-      modalPhoneInput.addEventListener('blur', () => {
-        if (modalPhoneInput.value.length !== 10) {
-          modalPhoneError.style.display = 'inline';
-        } else {
-          modalPhoneError.style.display = 'none';
+        // Show when footer is in view
+        if (modal && footer) {
+          window.addEventListener('scroll', updateModalVisibility, { passive: true });
+          updateModalVisibility();
         }
-      });
 
-      // Contact Form Submission (using Formspree)
-      document.getElementById('contact-form').addEventListener('submit', function (e) {
-        // Validation before submit
-        let valid = true;
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailPattern.test(modalEmailInput.value)) {
-          modalEmailError.style.display = 'inline';
-          valid = false;
+        // Contact Form Validation
+        if (modalEmailInput && modalEmailError) {
+          modalEmailInput.addEventListener('blur', () => {
+            modalEmailError.style.display = emailPattern.test(modalEmailInput.value.trim()) ? 'none' : 'inline';
+          });
         }
-        if (modalPhoneInput.value.length !== 10) {
-          modalPhoneError.style.display = 'inline';
-          valid = false;
+
+        if (modalPhoneInput && modalPhoneError) {
+          modalPhoneInput.addEventListener('input', () => {
+            modalPhoneInput.value = modalPhoneInput.value.replace(/\D/g, '').slice(0, 10);
+          });
+
+          modalPhoneInput.addEventListener('blur', () => {
+            modalPhoneError.style.display = modalPhoneInput.value.length === 10 ? 'none' : 'inline';
+          });
         }
-        if (!valid) {
-          e.preventDefault();
-          return;
+
+        // Contact Form Submission (AJAX via Formspree)
+        if (contactForm) {
+          contactForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            let valid = true;
+
+            if (modalEmailInput && modalEmailError) {
+              if (!emailPattern.test(modalEmailInput.value.trim())) {
+                modalEmailError.style.display = 'inline';
+                valid = false;
+              } else {
+                modalEmailError.style.display = 'none';
+              }
+            }
+
+            if (modalPhoneInput && modalPhoneError) {
+              if (modalPhoneInput.value.replace(/\D/g, '').length !== 10) {
+                modalPhoneError.style.display = 'inline';
+                valid = false;
+              } else {
+                modalPhoneError.style.display = 'none';
+              }
+            }
+
+            if (!valid) return;
+
+            if (contactMessage) {
+              contactMessage.style.display = 'none';
+            }
+
+            try {
+              const res = await fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { 'Accept': 'application/json' }
+              });
+
+              if (contactMessage) {
+                if (res.ok) {
+                  contactMessage.style.color = 'green';
+                  contactMessage.textContent = 'Message sent successfully!';
+                  contactForm.reset();
+                } else {
+                  contactMessage.style.color = 'red';
+                  contactMessage.textContent = 'Submission failed. Please try again.';
+                }
+                contactMessage.style.display = 'block';
+              }
+            } catch (err) {
+              if (contactMessage) {
+                contactMessage.style.color = 'red';
+                contactMessage.textContent = 'Network error. Please try again later.';
+                contactMessage.style.display = 'block';
+              }
+            }
+          });
         }
-        // Form will submit to Formspree
-        setTimeout(() => {
-          alert('Message sent successfully!');
-          document.getElementById('contact-form').reset();
-        }, 1000);
       });
     </script>
 
@@ -1099,12 +1127,12 @@
             <div class="footer-contact-list">
               <div class="footer-contact1">
                 <img src="public/group%201639.svg" alt="" class="footer-image1" aria-hidden="true" />
-                <span class="footer-text2">pr@thebilling-tree.com</span>
+                <a href="mailto:pr@thebilling-tree.com" class="footer-text2" style="color:inherit;text-decoration:none;">pr@thebilling-tree.com</a>
               </div>
 
               <div class="footer-contact2">
                 <img src="public/group%201640.svg" alt="" class="footer-image2" aria-hidden="true" />
-                <span class="footer-text3">+1 747-222-8894</span>
+                <a href="tel:+17472228894" class="footer-text3" style="color:inherit;text-decoration:none;">+1 747-222-8894</a>
               </div>
 
               <div class="footer-contact2">
@@ -1170,12 +1198,16 @@
 
   <!-- Preloader dismiss -->
   <script>
-    window.addEventListener('load', function () {
-      var preloader = document.getElementById('page-preloader');
-      var container = document.querySelector('.home-container1');
-      if (preloader) preloader.classList.add('loaded');
-      if (container) container.classList.add('visible');
-    });
+    (function () {
+      function dismissPreloader() {
+        var preloader = document.getElementById('page-preloader');
+        var container = document.querySelector('.home-container1');
+        if (preloader) preloader.classList.add('loaded');
+        if (container) container.classList.add('visible');
+      }
+      window.addEventListener('load', dismissPreloader);
+      setTimeout(dismissPreloader, 3000);
+    })();
   </script>
 
   <!-- UI/UX Improvements Script -->

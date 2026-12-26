@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Lato:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" />
   <link rel="stylesheet" href="./style.css" />
   <link rel="stylesheet" href="./index.css" />
@@ -240,18 +241,13 @@
       flex-direction: column;
     }
 
-    /* Floating Error Messages */
+    /* Inline Error Messages */
     .form-group span[style*="color:red"] {
-      position: absolute;
-      bottom: -18px;
-      /* Adjusted for tighter spacing */
-      left: 2px;
-      font-size: 10px !important;
-      line-height: 1;
-      white-space: nowrap;
-      pointer-events: none;
+      font-size: 11px !important;
+      line-height: 1.2;
+      margin-top: 4px;
       font-weight: 500;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
 
     .form-group.full-width,
@@ -425,7 +421,7 @@
                 <a href="frontend.html">Front End</a>
                 <a href="midcycle.html">Mid Cycle</a>
                 <a href="backend.html">Back End</a>
-                <a href="RCM traning.html">RCM Traning</a>
+                <a href="RCM traning.html">RCM Training</a>
                         <a href="credentialing.html">Credentialing</a>
               </div>
             </div>
@@ -474,7 +470,7 @@
             <a href="frontend.html">Front End</a>
             <a href="midcycle.html">Mid Cycle</a>
             <a href="backend.html">Back End</a>
-            <a href="RCM traning.html">RCM Traning</a>
+            <a href="RCM traning.html">RCM Training</a>
                         <a href="credentialing.html">Credentialing</a>
           </div>
         </div>
@@ -497,7 +493,7 @@
 
       <section class="demo-form-card">
         <h2 style="margin:0 0 12px 0;">Book Your Demo</h2>
-        <form action="https://formspree.io/f/mzzovnky" method="POST">
+        <form id="quote-form" action="https://formspree.io/f/mzzovnky" method="POST">
           <div class="form-group">
             <label for="name">Name</label>
             <input type="text" name="name" id="name" required />
@@ -515,21 +511,6 @@
               valid email address.</span>
           </div>
 
-          <script>
-            const emailInput = document.getElementById('email');
-            const emailError = document.getElementById('emailError');
-
-            emailInput.addEventListener('blur', () => {
-              // HTML5 already validates, but we can add a regex check
-              const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-              if (!emailPattern.test(emailInput.value)) {
-                emailError.style.display = 'inline-block';
-              } else {
-                emailError.style.display = 'none';
-              }
-            });
-          </script>
-
           <div class="form-group">
             <label for="phone">Phone</label>
             <input type="tel" name="phone" id="phone" pattern="\d{10}" maxlength="10" placeholder="1234567890"
@@ -537,28 +518,6 @@
             <span id="phoneError" style="color:red; display:none; font-size: 12px; margin-top: 4px;">Please enter a
               valid 10-digit phone number.</span>
           </div>
-
-          <script>
-            const phoneInput = document.getElementById('phone');
-            const phoneError = document.getElementById('phoneError');
-
-            phoneInput.addEventListener('input', () => {
-              const phoneValue = phoneInput.value.replace(/\D/g, ''); // Remove non-digits
-              phoneInput.value = phoneValue; // Keep only digits
-
-              if (phoneValue.length > 10) {
-                phoneInput.value = phoneValue.slice(0, 10); // Limit to 10 digits
-              }
-            });
-
-            phoneInput.addEventListener('blur', () => {
-              if (phoneInput.value.length !== 10) {
-                phoneError.style.display = 'inline-block';
-              } else {
-                phoneError.style.display = 'none';
-              }
-            });
-          </script>
 
           <div class="form-group">
             <label for="specialty">Specialty</label>
@@ -590,6 +549,7 @@
           </div>
 
           <button type="submit" class="full-width">Request Demo</button>
+          <div id="quoteMessage" style="display:none;grid-column:1 / -1;border-radius:6px;font-size:0.9rem;padding:10px;text-align:center;font-weight:600;"></div>
         </form>
       </section>
 
@@ -638,7 +598,7 @@
         if (emailInput && emailError) {
           emailInput.addEventListener('blur', () => {
             const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailPattern.test(emailInput.value)) {
+            if (emailInput.value.trim() && !emailPattern.test(emailInput.value.trim())) {
               emailError.style.display = 'inline-block';
             } else {
               emailError.style.display = 'none';
@@ -650,17 +610,68 @@
         const phoneError = document.getElementById('phoneError');
         if (phoneInput && phoneError) {
           phoneInput.addEventListener('input', () => {
-            const phoneValue = phoneInput.value.replace(/\D/g, '');
-            phoneInput.value = phoneValue;
-            if (phoneValue.length > 10) {
-              phoneInput.value = phoneValue.slice(0, 10);
-            }
+            phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
           });
           phoneInput.addEventListener('blur', () => {
-            if (phoneInput.value.length !== 10) {
+            if (phoneInput.value && phoneInput.value.length !== 10) {
               phoneError.style.display = 'inline-block';
             } else {
               phoneError.style.display = 'none';
+            }
+          });
+        }
+
+        const quoteForm = document.getElementById('quote-form');
+        const quoteMsg = document.getElementById('quoteMessage');
+        if (quoteForm) {
+          quoteForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let valid = true;
+            if (emailInput && emailError) {
+              if (!emailPattern.test(emailInput.value.trim())) {
+                emailError.style.display = 'inline-block';
+                valid = false;
+              } else {
+                emailError.style.display = 'none';
+              }
+            }
+            if (phoneInput && phoneError) {
+              if (phoneInput.value.replace(/\D/g, '').length !== 10) {
+                phoneError.style.display = 'inline-block';
+                valid = false;
+              } else {
+                phoneError.style.display = 'none';
+              }
+            }
+            if (!valid) return;
+
+            try {
+              const res = await fetch(quoteForm.action, {
+                method: 'POST',
+                body: new FormData(quoteForm),
+                headers: { 'Accept': 'application/json' }
+              });
+              if (quoteMsg) {
+                if (res.ok) {
+                  quoteMsg.style.color = '#155724';
+                  quoteMsg.style.backgroundColor = '#d4edda';
+                  quoteMsg.textContent = 'Thank you! Your demo request has been received.';
+                  quoteForm.reset();
+                } else {
+                  quoteMsg.style.color = '#721c24';
+                  quoteMsg.style.backgroundColor = '#f8d7da';
+                  quoteMsg.textContent = 'Submission failed — please try again.';
+                }
+                quoteMsg.style.display = 'block';
+              }
+            } catch (err) {
+              if (quoteMsg) {
+                quoteMsg.style.color = '#721c24';
+                quoteMsg.style.backgroundColor = '#f8d7da';
+                quoteMsg.textContent = 'Network error — please try again later.';
+                quoteMsg.style.display = 'block';
+              }
             }
           });
         }

@@ -18,15 +18,17 @@
  
 .not-found-text2 {
   color: rgb(38, 38, 38);
-  font-size: 252px;
+  font-size: clamp(120px, 35vw, 252px);
   margin-top: -20px;
   font-weight: 900;
   margin-bottom: -20px;
-  letter-spacing: -20px;
+  letter-spacing: clamp(-20px, -2.5vw, -8px);
 }
  
 .not-found-container3 {
-  width: 421px;
+  width: 100%;
+  max-width: 421px;
+  padding: 0 20px;
   display: flex;
   align-items: center;
   flex-direction: column;

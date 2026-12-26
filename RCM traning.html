@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="https://unpkg.com/animate.css@4.1.1/animate.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
   <link rel="stylesheet" href="./style.css">
@@ -43,6 +44,12 @@
 
     /* ================= HEADER ================= */
     /* Handled by index.css */
+    /* Prevent header-only wrapper from reserving a full blank viewport height */
+    .home-container1 {
+      min-height: auto !important;
+      padding-top: 0 !important;
+      background: none !important;
+    }
 
 
 
@@ -288,6 +295,7 @@
     }
 
     .popup-box {
+      position: relative;
       background: #fff;
       padding: 36px;
       width: 100%;
@@ -347,7 +355,7 @@
                                 <a href="frontend.html">Front End</a>
                                 <a href="midcycle.html">Mid Cycle</a>
                                 <a href="backend.html">Back End</a>
-                                <a href="RCM traning.html">RCM Traning</a>
+                                <a href="RCM traning.html">RCM Training</a>
                                 <a href="credentialing.html">Credentialing</a>
                             </div>
                         </div>
@@ -396,7 +404,7 @@
                         <a href="frontend.html">Front End</a>
                         <a href="midcycle.html">Mid Cycle</a>
                         <a href="backend.html">Back End</a>
-                        <a href="RCM traning.html">RCM Traning</a>
+                        <a href="RCM traning.html">RCM Training</a>
                         <a href="credentialing.html">Credentialing</a>
                     </div>
                 </div>
@@ -468,7 +476,7 @@
     <div class="syllabus-box reveal">
       <p>Structured, real-world RCM learning path.</p>
       <a class="download-btn" href="https://drive.google.com/file/d/1PQBgtqRK6d8E369kJNRW0V0Pp47z0osm/view"
-        target="_blank">
+        target="_blank" rel="noopener noreferrer">
         View & Download Syllabus (PDF)
       </a>
     </div>
@@ -485,11 +493,12 @@
     <div class="popup-box">
       <span class="close-btn" onclick="closePopup()">×</span>
       <h3>Enroll in RCM Training</h3>
-      <form action="https://formspree.io/f/movbgdal" method="POST">
+      <form id="enroll-form" action="https://formspree.io/f/movbgdal" method="POST">
         <input type="text" id="name" name="name" placeholder="Full Name" required>
         <input type="email" name="email" placeholder="Email" required>
-        <input type="tel" id="phone" name="phone" placeholder="10-digit Phone" required>
+        <input type="tel" id="phone" name="phone" pattern="\d{10}" maxlength="10" placeholder="10-digit Phone" required>
         <button class="cta-btn" type="submit">Submit</button>
+        <div id="enrollMessage" style="display:none;margin-top:12px;text-align:center;font-weight:600;"></div>
       </form>
     </div>
   </div>
@@ -509,7 +518,48 @@
       const popup = document.getElementById('popup');
 
       if (nameInput) {
-        nameInput.addEventListener('input', e => e.target.value = e.target.value.replace(/[^a-zA-Z\s]/g, ''));
+        nameInput.addEventListener('input', e => e.target.value = e.target.value.replace(/[^a-zA-Z\s.'-]/g, ''));
+      }
+
+      const enrollForm = document.getElementById('enroll-form');
+      const enrollMsg = document.getElementById('enrollMessage');
+      if (enrollForm) {
+        enrollForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const phoneVal = phoneInput ? phoneInput.value.replace(/\D/g, '').slice(0, 10) : '';
+          if (phoneInput && phoneVal.length !== 10) {
+            if (enrollMsg) {
+              enrollMsg.style.color = '#721c24';
+              enrollMsg.textContent = 'Please enter a valid 10-digit phone number.';
+              enrollMsg.style.display = 'block';
+            }
+            return;
+          }
+          try {
+            const res = await fetch(enrollForm.action, {
+              method: 'POST',
+              body: new FormData(enrollForm),
+              headers: { 'Accept': 'application/json' }
+            });
+            if (enrollMsg) {
+              if (res.ok) {
+                enrollMsg.style.color = '#155724';
+                enrollMsg.textContent = 'Thank you! We will contact you shortly.';
+                enrollForm.reset();
+              } else {
+                enrollMsg.style.color = '#721c24';
+                enrollMsg.textContent = 'Submission failed. Please try again.';
+              }
+              enrollMsg.style.display = 'block';
+            }
+          } catch (err) {
+            if (enrollMsg) {
+              enrollMsg.style.color = '#721c24';
+              enrollMsg.textContent = 'Network error. Please try again later.';
+              enrollMsg.style.display = 'block';
+            }
+          }
+        });
       }
       if (phoneInput) {
         phoneInput.addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10));
@@ -530,6 +580,8 @@
 
     /* Mobile Menu Implementation */
     (function () {
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
       const menu = document.getElementById('mobile-menu');
       if (!menu) return;
 
@@ -544,6 +596,9 @@
         menu.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
       };
+
+      openBtn && openBtn.addEventListener('click', window.openMobileMenu);
+      closeBtn && closeBtn.addEventListener('click', window.closeMobileMenu);
 
       // Handle dropdown toggle in mobile
       const dropdown = menu.querySelector('.dropdown');

@@ -6,6 +6,7 @@
     <title>Mid-Cycle Services | The Billing Tree</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap">
 
     <!-- FAVICONS -->
@@ -479,6 +480,8 @@
             top: 0;
             width: 100%;
             height: 100%;
+            overflow-y: auto;
+            padding: 16px;
             background-color: rgba(0, 0, 0, 0.5);
             backdrop-filter: blur(5px);
             animation: fadeIn 0.3s ease-out;
@@ -682,7 +685,7 @@
                                 <a href="frontend.html">Front End</a>
                                 <a href="midcycle.html">Mid Cycle</a>
                                 <a href="backend.html">Back End</a>
-                                <a href="RCM traning.html">RCM Traning</a>
+                                <a href="RCM traning.html">RCM Training</a>
                         <a href="credentialing.html">Credentialing</a>
                             </div>
                         </div>
@@ -730,7 +733,7 @@
                         <a href="frontend.html">Front End</a>
                         <a href="midcycle.html">Mid Cycle</a>
                         <a href="backend.html">Back End</a>
-                        <a href="RCM traning.html">RCM Traning</a>
+                        <a href="RCM traning.html">RCM Training</a>
                         <a href="credentialing.html">Credentialing</a>
                     </div>
                 </div>
@@ -891,40 +894,6 @@
         <!-- Modal Dialog -->
         <div id="contactModal" class="modal">
             <div class="modal-content">
-                <script>
-                    // Mobile menu toggle (same behavior as index.html)
-                    (function () {
-                        const openBtn = document.getElementById('mobile-menu-open');
-                        const closeBtn = document.getElementById('mobile-menu-close');
-                        const mobile = document.getElementById('mobile-menu');
-                        if (!mobile) return;
-                        function open() { mobile.classList.add('open'); mobile.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
-                        function close() { mobile.classList.remove('open'); mobile.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
-                        openBtn && openBtn.addEventListener('click', open);
-                        closeBtn && closeBtn.addEventListener('click', close);
-
-                        // Handle dropdown toggle in mobile
-                        const dropdown = mobile.querySelector('.dropdown');
-                        const dropbtn = dropdown ? dropdown.querySelector('.dropbtn') : null;
-                        if (dropbtn) {
-                            dropbtn.addEventListener('click', (e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                dropdown.classList.toggle('open');
-                            });
-                        }
-
-                        // close when clicking a link (but NOT the dropdown button itself)
-                        mobile.querySelectorAll('a').forEach(a => {
-                            if (!a.classList.contains('dropbtn')) {
-                                a.addEventListener('click', close);
-                            }
-                        });
-
-                        mobile.addEventListener('click', (e) => { if (e.target === mobile) close(); });
-                        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-                    })();
-                </script>
                 <div class="modal-header">
                     <h3>Get Started Today</h3>
                     <span class="close" onclick="closeModal()">&times;</span>
@@ -957,7 +926,7 @@
                                     <option value="+52">+52 (Mexico)</option>
                                     <option value="+27">+27 (South Africa)</option>
                                 </select>
-                                <input type="tel" id="phone" name="phone" maxlength="10" placeholder="1234567890"
+                                <input type="tel" id="phone" name="phone" pattern="\d{10}" maxlength="10" placeholder="1234567890"
                                     required>
                             </div>
                         </div>
@@ -971,10 +940,46 @@
                                 placeholder="Tell us about your specific needs..."></textarea>
                         </div>
                         <button type="submit" class="submit-btn">Submit</button>
+                        <div id="serviceFormMessage" style="display:none;text-align:center;font-weight:600;"></div>
                     </form>
                 </div>
             </div>
         </div>
+
+            <script>
+                // Mobile menu toggle (same behavior as index.html)
+                (function () {
+                    const openBtn = document.getElementById('mobile-menu-open');
+                    const closeBtn = document.getElementById('mobile-menu-close');
+                    const mobile = document.getElementById('mobile-menu');
+                    if (!mobile) return;
+                    function open() { mobile.classList.add('open'); mobile.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+                    function close() { mobile.classList.remove('open'); mobile.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+                    openBtn && openBtn.addEventListener('click', open);
+                    closeBtn && closeBtn.addEventListener('click', close);
+
+                    // Handle dropdown toggle in mobile
+                    const dropdown = mobile.querySelector('.dropdown');
+                    const dropbtn = dropdown ? dropdown.querySelector('.dropbtn') : null;
+                    if (dropbtn) {
+                        dropbtn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            dropdown.classList.toggle('open');
+                        });
+                    }
+
+                    // close when clicking a link (but NOT the dropdown button itself)
+                    mobile.querySelectorAll('a').forEach(a => {
+                        if (!a.classList.contains('dropbtn')) {
+                            a.addEventListener('click', close);
+                        }
+                    });
+
+                    mobile.addEventListener('click', (e) => { if (e.target === mobile) close(); });
+                    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+                })();
+            </script>
 
     </div>
 
@@ -991,12 +996,61 @@
         }
 
         // Close modal when clicking outside
-        window.onclick = function (event) {
+        window.addEventListener('click', function (event) {
             const modal = document.getElementById('contactModal');
-            if (event.target == modal) {
+            if (event.target === modal) {
                 closeModal();
             }
-        }
+        });
+
+        // Phone sanitization and AJAX submission
+        (function () {
+            const phoneInput = document.getElementById('phone');
+            const form = document.querySelector('#contactModal .contact-form');
+            const msg = document.getElementById('serviceFormMessage');
+            if (phoneInput) {
+                phoneInput.addEventListener('input', () => {
+                    phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+                });
+            }
+            if (form) {
+                form.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    if (phoneInput && phoneInput.value.replace(/\D/g, '').length !== 10) {
+                        if (msg) {
+                            msg.style.color = '#721c24';
+                            msg.textContent = 'Please enter a valid 10-digit phone number.';
+                            msg.style.display = 'block';
+                        }
+                        return;
+                    }
+                    try {
+                        const res = await fetch(form.action, {
+                            method: 'POST',
+                            body: new FormData(form),
+                            headers: { 'Accept': 'application/json' }
+                        });
+                        if (msg) {
+                            if (res.ok) {
+                                msg.style.color = '#155724';
+                                msg.textContent = 'Thank you! We will contact you within 24 hours.';
+                                form.reset();
+                            } else {
+                                msg.style.color = '#721c24';
+                                msg.textContent = 'Submission failed. Please try again.';
+                            }
+                            msg.style.display = 'block';
+                        }
+                    } catch (err) {
+                        if (msg) {
+                            msg.style.color = '#721c24';
+                            msg.textContent = 'Network error. Please try again later.';
+                            msg.style.display = 'block';
+                        }
+                    }
+                });
+            }
+        })();
 
         // Close modal on escape key
         document.addEventListener('keydown', function (event) {
