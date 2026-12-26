@@ -146,9 +146,12 @@
       top: 0;
       left: 0;
       right: 0;
-      z-index: 60;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.85));
-      backdrop-filter: blur(6px);
+      z-index: 1200;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(18, 40, 33, 0.08);
+      box-shadow: 0 4px 20px rgba(18, 40, 33, 0.08);
     }
 
     .home-container1 {
@@ -226,9 +229,6 @@
 </head>
 
 <body>
-  <!-- Custom Cursor -->
-  <div id="custom-cursor"></div>
-
   <!-- Page Preloader -->
   <div id="page-preloader" aria-label="Loading">
     <div class="preloader-spinner"></div>
@@ -303,7 +303,7 @@
                 <a href="frontend.html">Front End</a>
                 <a href="midcycle.html">Mid Cycle</a>
                 <a href="backend.html">Back End</a>
-                <a href="RCM traning.html">RCM Training</a>
+                <a href="rcm-training.html">RCM Training</a>
                 <a href="credentialing.html">Credentialing</a>
               </div>
             </div>
@@ -311,18 +311,18 @@
             <a href="index.html#ai-consulting" class="home-button1 button">AI Consulting</a>
             <a href="quote.html" class="home-button2 button">Get a fast quote</a>
             <div class="header-social-links">
-              <a href="https://www.instagram.com/billing.tree?igsh=eWh0Mmk2c3dkZzlp" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
-                <i class="fab fa-instagram"></i>
+              <a href="https://www.instagram.com/billing.tree?igsh=eWh0Mmk2c3dkZzlp" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="The Billing Tree on Instagram">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
               </a>
-              <a href="https://www.linkedin.com/company/thebillingtree/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
-                <i class="fab fa-linkedin-in"></i>
+              <a href="https://www.linkedin.com/company/thebillingtree/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="The Billing Tree on LinkedIn">
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
               </a>
             </div>
           </div>
         </nav>
         <!-- mobile hamburger (visible via CSS at small widths) -->
-        <button class="home-burger-menu" id="mobile-menu-open" aria-label="Open menu">
-          <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <button type="button" class="home-burger-menu" id="mobile-menu-open" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect y="0" width="20" height="2" rx="1" fill="#122821" />
             <rect y="6" width="20" height="2" rx="1" fill="#122821" />
             <rect y="12" width="20" height="2" rx="1" fill="#122821" />
@@ -332,16 +332,16 @@
     </header>
 
     <!-- Mobile menu (slides in) -->
-    <div class="home-mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="home-mobile-menu" id="mobile-menu" aria-hidden="true" inert>
       <div class="home-top">
-        <div class="home-branding2">
-          <a href="index.html" class="home-logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
-            <img src="./Img/Logo01.png" alt="The Billing Tree Logo" style="height: 45px; width: auto; object-fit: contain;">
+        <div class="home-branding2" aria-hidden="true">
+          <a href="index.html" class="home-logo" tabindex="-1" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+            <img src="./Img/Logo01.png" alt="" style="height: 45px; width: auto; object-fit: contain;">
             <span class="home-text10" style="margin-top: 0; display: block;">The Billing Tree</span>
           </a>
         </div>
         <div class="home-menu-close">
-          <button id="mobile-menu-close" aria-label="Close menu">✕</button>
+          <button type="button" id="mobile-menu-close" aria-label="Close navigation menu"><span aria-hidden="true">✕</span></button>
         </div>
       </div>
       <nav class="mobile-links">
@@ -352,7 +352,7 @@
             <a href="frontend.html">Front End</a>
             <a href="midcycle.html">Mid Cycle</a>
             <a href="backend.html">Back End</a>
-            <a href="RCM traning.html">RCM Training</a>
+            <a href="rcm-training.html">RCM Training</a>
             <a href="credentialing.html">Credentialing</a>
           </div>
         </div>
@@ -361,11 +361,11 @@
         <a href="quote.html" class="home-button2 button">Get a fast quote</a>
         <a href="book-call.html" class="home-button1 button">Book a Call</a>
         <div class="header-social-links" style="margin-top: 15px; justify-content: center; margin-left: 0;">
-          <a href="https://www.instagram.com/billing.tree?igsh=eWh0Mmk2c3dkZzlp" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
-            <i class="fab fa-instagram"></i>
+          <a href="https://www.instagram.com/billing.tree?igsh=eWh0Mmk2c3dkZzlp" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="The Billing Tree on Instagram">
+            <i class="fab fa-instagram" aria-hidden="true"></i>
           </a>
-          <a href="https://www.linkedin.com/company/thebillingtree/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
-            <i class="fab fa-linkedin-in"></i>
+          <a href="https://www.linkedin.com/company/thebillingtree/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="The Billing Tree on LinkedIn">
+            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
           </a>
         </div>
       </nav>
@@ -406,7 +406,7 @@
           </div>
         </div>
 
-        <img alt="line" src="public/line-300w.png" class="home-image1" loading="lazy" decoding="async" />
+        <img alt="" aria-hidden="true" src="public/line-300w.png" class="home-image1" loading="lazy" decoding="async" />
       </div>
 
       <div class="home-image2">
@@ -450,8 +450,8 @@
           <span class="switch switch-active">Connecting with professionals</span>
         </div>
 
-        <div class="home-content2" id="about" data-aos="fade-up">
-          <div class="home-details">
+        <div class="home-content2" id="about">
+          <div class="home-details" data-aos="fade-up">
             <div class="home-header2">
               <h2 class="home-text19">About Us</h2>
 
@@ -556,77 +556,111 @@
 
     <!-- SERVICES -->
     <section class="home-services" id="services">
-      <h2 class="home-text34">What do we serve?</h2>
+      <h2 class="home-text34">Our Services</h2>
+      <p class="services-subtitle">End-to-end Revenue Cycle Management tailored to every stage of your patient journey.</p>
+
+      <!-- Interactive RCM Stage Filter -->
+      <div class="services-filter" role="group" aria-label="Filter services by stage">
+        <button type="button" class="services-filter-btn active" data-filter="all" aria-pressed="true">All Services</button>
+        <button type="button" class="services-filter-btn" data-filter="frontend" aria-pressed="false">Front End</button>
+        <button type="button" class="services-filter-btn" data-filter="midcycle" aria-pressed="false">Mid Cycle</button>
+        <button type="button" class="services-filter-btn" data-filter="backend" aria-pressed="false">Back End</button>
+        <button type="button" class="services-filter-btn" data-filter="credentialing" aria-pressed="false">Credentialing</button>
+      </div>
 
       <div class="home-cards">
 
         <!-- Card 1: Patient Care -->
-        <div class="card service-card" data-aos="fade-up">
+        <article class="service-card" data-category="frontend" data-aos="fade-up">
           <div class="card-image-wrapper">
             <img src="public/patient-care.png" alt="Patient Care" class="service-card-img" loading="lazy" />
             <div class="card-icon-overlay">
-              <img src="public/group%201643.svg" alt="icon" class="service-icon-small" />
+              <img src="public/group%201643.svg" alt="" aria-hidden="true" class="service-icon-small" />
             </div>
           </div>
           <div class="card-content-box">
+            <span class="service-stage-badge">Front End</span>
             <h3 class="card-heading">Patient Care</h3>
             <p class="card-text">Seamless patient check-ins, insurance verification, and real-time communication.</p>
+            <ul class="service-card-features">
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Scheduling &amp; Registration</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Eligibility Verification</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Prior Authorizations</span></li>
+            </ul>
             <div class="card-footer">
-              <a class="card-cta" href="frontend.html">Learn more <i class="fas fa-arrow-right"></i></a>
+              <a class="card-cta" href="frontend.html" aria-label="Learn more about Patient Care">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
           </div>
-        </div>
+        </article>
 
         <!-- Card 2: Coding & Documentation -->
-        <div class="card service-card" data-aos="fade-up" data-aos-delay="100">
+        <article class="service-card" data-category="midcycle" data-aos="fade-up" data-aos-delay="100">
           <div class="card-image-wrapper">
             <img src="public/coding-service.png" alt="Medical Coding" class="service-card-img" loading="lazy" />
             <div class="card-icon-overlay">
-              <img src="public/group%201644.svg" alt="icon" class="service-icon-small" />
+              <img src="public/group%201644.svg" alt="" aria-hidden="true" class="service-icon-small" />
             </div>
           </div>
           <div class="card-content-box">
-            <h3 class="card-heading">Coding & Documentation</h3>
+            <span class="service-stage-badge">Mid Cycle</span>
+            <h3 class="card-heading">Coding &amp; Documentation</h3>
             <p class="card-text">Precise, compliant coding that captures every detail and protects your revenue.</p>
+            <ul class="service-card-features">
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Pre-Charting &amp; Scribing</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>ICD-10 &amp; CPT Coding</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Charge Capture Audits</span></li>
+            </ul>
             <div class="card-footer">
-              <a class="card-cta" href="midcycle.html">Learn more <i class="fas fa-arrow-right"></i></a>
+              <a class="card-cta" href="midcycle.html" aria-label="Learn more about Coding and Documentation">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
           </div>
-        </div>
+        </article>
 
         <!-- Card 3: Billing & A/R -->
-        <div class="card service-card" data-aos="fade-up" data-aos-delay="200">
+        <article class="service-card" data-category="backend" data-aos="fade-up" data-aos-delay="200">
           <div class="card-image-wrapper">
             <img src="public/billing-service-v2.png" alt="Billing Management" class="service-card-img" loading="lazy" />
             <div class="card-icon-overlay">
-              <img src="public/group%201645.svg" alt="icon" class="service-icon-small" />
+              <img src="public/group%201645.svg" alt="" aria-hidden="true" class="service-icon-small" />
             </div>
           </div>
           <div class="card-content-box">
-            <h3 class="card-heading">Billing & A/R Management</h3>
+            <span class="service-stage-badge">Back End</span>
+            <h3 class="card-heading">Billing &amp; A/R Management</h3>
             <p class="card-text">We track every dollar, chase every follow-up, and keep your cash flow growing.</p>
+            <ul class="service-card-features">
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Clean Claim Submission</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>ERA/EOB Payment Posting</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Denial Appeals &amp; AR</span></li>
+            </ul>
             <div class="card-footer">
-              <a class="card-cta" href="backend.html">Learn more <i class="fas fa-arrow-right"></i></a>
+              <a class="card-cta" href="backend.html" aria-label="Learn more about Billing and A/R Management">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
           </div>
-        </div>
+        </article>
 
         <!-- Card 4: Credentialing -->
-        <div class="card service-card" data-aos="fade-up" data-aos-delay="300">
+        <article class="service-card" data-category="credentialing" data-aos="fade-up" data-aos-delay="300">
           <div class="card-image-wrapper">
             <img src="public/credentialing-service.png" alt="Credentialing" class="service-card-img" loading="lazy" />
             <div class="card-icon-overlay">
-              <img src="public/group%201646.svg" alt="icon" class="service-icon-small" />
+              <img src="public/group%201646.svg" alt="" aria-hidden="true" class="service-icon-small" />
             </div>
           </div>
           <div class="card-content-box">
+            <span class="service-stage-badge">Enrollment</span>
             <h3 class="card-heading">Provider Credentialing</h3>
             <p class="card-text">Verifying qualifications and enabling billing through insurance networks.</p>
+            <ul class="service-card-features">
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>CAQH &amp; Payer Enrollment</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Primary Source Checks</span></li>
+              <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Re-Credentialing Alerts</span></li>
+            </ul>
             <div class="card-footer">
-              <a class="card-cta" href="credentialing.html">Learn more <i class="fas fa-arrow-right"></i></a>
+              <a class="card-cta" href="credentialing.html" aria-label="Learn more about Provider Credentialing">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
             </div>
           </div>
-        </div>
+        </article>
 
       </div>
     </section>
@@ -695,7 +729,7 @@
       <!-- AI Contact Modal -->
       <div id="ai-contact-modal" class="ai-modal" style="display:none;">
         <div class="ai-modal-content">
-          <button class="ai-modal-close" id="ai-contact-close">×</button>
+          <button type="button" class="ai-modal-close" id="ai-contact-close" aria-label="Close Get in Touch modal"><span aria-hidden="true">×</span></button>
           <h2>Get in Touch</h2>
           <form id="ai-contact-form" action="https://formspree.io/f/meejloya" method="POST">
             <label for="ai-name">Name</label>
@@ -736,26 +770,30 @@
         <h2 class="logos1-text1 thq-heading-2">Expertise Across 40+ EHR Platforms</h2>
 
         <div class="thq-grid-6">
-          <img src="./Img/ecw1.png" alt="eClinicalWorks" class="logos1-logo1" />
-          <img src="./Img/Harris-Care-tracker.png" alt="Harris CareTracker" class="logos1-logo2" />
-          <img src="./Img/kareo1.png" alt="Kareo" class="logos1-logo3" />
-          <img src="./Img/nextgen1.png" alt="NextGen" class="logos1-logo4" />
-          <img src="./Img/opendental1.png" alt="Open Dental" class="logos1-logo5" />
-          <img src="./Img/athena.png" alt="Athenahealth" class="logos1-logo6" />
-          <img src="./Img/drchrono.png" alt="DrChrono" class="logos1-logo7" />
-          <img src="./Img/practicefusion.png" alt="PracticeSuite" class="logos1-logo8" />
-          <img src="./Img/advancedMD.png" alt="AdvancedMD" class="logos1-logo9" />
-          <img src="./Img/modmed.png" alt="Modernizing Medicine" class="logos1-logo10" />
-          <img src="./Img/ecw1.png" alt="eClinicalWorks" class="logos1-logo1" />
-          <img src="./Img/Harris-Care-tracker.png" alt="Harris CareTracker" class="logos1-logo2" />
-          <img src="./Img/kareo1.png" alt="Kareo" class="logos1-logo3" />
-          <img src="./Img/nextgen1.png" alt="NextGen" class="logos1-logo4" />
-          <img src="./Img/opendental1.png" alt="Open Dental" class="logos1-logo5" />
-          <img src="./Img/athena.png" alt="Athenahealth" class="logos1-logo6" />
-          <img src="./Img/drchrono.png" alt="DrChrono" class="logos1-logo7" />
-          <img src="./Img/practicefusion.png" alt="PracticeSuite" class="logos1-logo8" />
-          <img src="./Img/advancedMD.png" alt="AdvancedMD" class="logos1-logo9" />
-          <img src="./Img/modmed.png" alt="Modernizing Medicine" class="logos1-logo10" />
+          <div class="logos-marquee-group">
+            <img src="./Img/ecw1.png" alt="eClinicalWorks" class="logos1-logo1" />
+            <img src="./Img/Harris-Care-tracker.png" alt="Harris CareTracker" class="logos1-logo2" />
+            <img src="./Img/kareo1.png" alt="Kareo" class="logos1-logo3" />
+            <img src="./Img/nextgen1.png" alt="NextGen" class="logos1-logo4" />
+            <img src="./Img/opendental1.png" alt="Open Dental" class="logos1-logo5" />
+            <img src="./Img/athena.png" alt="Athenahealth" class="logos1-logo6" />
+            <img src="./Img/drchrono.png" alt="DrChrono" class="logos1-logo7" />
+            <img src="./Img/practicefusion.png" alt="PracticeSuite" class="logos1-logo8" />
+            <img src="./Img/advancedMD.png" alt="AdvancedMD" class="logos1-logo9" />
+            <img src="./Img/modmed.png" alt="Modernizing Medicine" class="logos1-logo10" />
+          </div>
+          <div class="logos-marquee-group" aria-hidden="true">
+            <img src="./Img/ecw1.png" alt="" class="logos1-logo1" />
+            <img src="./Img/Harris-Care-tracker.png" alt="" class="logos1-logo2" />
+            <img src="./Img/kareo1.png" alt="" class="logos1-logo3" />
+            <img src="./Img/nextgen1.png" alt="" class="logos1-logo4" />
+            <img src="./Img/opendental1.png" alt="" class="logos1-logo5" />
+            <img src="./Img/athena.png" alt="" class="logos1-logo6" />
+            <img src="./Img/drchrono.png" alt="" class="logos1-logo7" />
+            <img src="./Img/practicefusion.png" alt="" class="logos1-logo8" />
+            <img src="./Img/advancedMD.png" alt="" class="logos1-logo9" />
+            <img src="./Img/modmed.png" alt="" class="logos1-logo10" />
+          </div>
         </div>
 
       </div>
@@ -785,11 +823,12 @@
 
           <div class="home-content4">
             <div class="home-email">
-              <i class="fas fa-envelope" style="color: #408770; margin-right: 12px; font-size: 18px;"></i>
-              <input type="email" placeholder="Enter your email" class="home-textinput input" name="email" required />
+              <i class="fas fa-envelope" aria-hidden="true" style="color: #408770; margin-right: 12px; font-size: 18px;"></i>
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input type="email" id="newsletter-email" placeholder="Enter your email" class="home-textinput input" name="email" autocomplete="email" required />
 
-              <button type="submit" class="home-submit">
-                <img alt="submit" src="public/frame.svg" class="home-image40" />
+              <button type="submit" class="home-submit" aria-label="Subscribe to newsletter">
+                <img alt="" aria-hidden="true" src="public/frame.svg" class="home-image40" />
               </button>
             </div>
 
@@ -1074,8 +1113,20 @@
         const closeBtn = document.getElementById('mobile-menu-close');
         const mobile = document.getElementById('mobile-menu');
         if (!mobile) return;
-        function open() { mobile.classList.add('open'); mobile.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
-        function close() { mobile.classList.remove('open'); mobile.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+        function open() {
+          mobile.classList.add('open');
+          mobile.setAttribute('aria-hidden', 'false');
+          mobile.removeAttribute('inert');
+          openBtn && openBtn.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+        }
+        function close() {
+          mobile.classList.remove('open');
+          mobile.setAttribute('aria-hidden', 'true');
+          mobile.setAttribute('inert', '');
+          openBtn && openBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
         openBtn && openBtn.addEventListener('click', open);
         closeBtn && closeBtn.addEventListener('click', (e) => { e.stopPropagation(); close(); });
 
@@ -1136,13 +1187,13 @@
               </div>
 
               <div class="footer-contact2">
-                <i class="fas fa-fax" style="font-size:18px; color:#122821; width:24px; text-align:center;"></i>
+                <i class="fas fa-fax" aria-hidden="true" style="font-size:18px; color:#122821; width:24px; text-align:center;"></i>
                 <span class="footer-text3">Fax: 747-208-3437</span>
               </div>
             </div>
 
             <span class="footer-copyright">
-              © 2025 The Billing Tree. All Rights Reserved.
+              © 2026 The Billing Tree. All Rights Reserved.
             </span>
           </div>
 
@@ -1259,19 +1310,6 @@
         input.addEventListener('blur', () => validateInput(input));
       });
 
-      // 3. Custom Cursor
-      const cursor = document.getElementById('custom-cursor');
-      if (cursor && window.matchMedia("(pointer: fine)").matches) {
-        document.addEventListener('mousemove', e => {
-          cursor.style.left = e.clientX + 'px';
-          cursor.style.top = e.clientY + 'px';
-        });
-        document.querySelectorAll('a, button, input, select, textarea').forEach(el => {
-          el.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
-          el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
-        });
-      }
-
       // 4. Parallax Effect
       const parallaxElements = document.querySelectorAll('[data-parallax]');
       if (parallaxElements.length > 0) {
@@ -1327,6 +1365,46 @@
     });
   </script>
 
+  <!-- Interactive Services Filter & Spotlight -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const filterBtns = document.querySelectorAll('.services-filter-btn');
+      const cardsGrid = document.querySelector('.home-cards');
+      const serviceCards = document.querySelectorAll('.service-card[data-category]');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(b => {
+            const isActive = b === btn;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
+
+          serviceCards.forEach(card => {
+            const match = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.classList.toggle('is-hidden', !match);
+          });
+
+          if (cardsGrid) {
+            cardsGrid.classList.toggle('is-filtered', filter !== 'all');
+          }
+        });
+      });
+
+      if (window.matchMedia('(pointer: fine)').matches) {
+        serviceCards.forEach(card => {
+          card.addEventListener('pointermove', e => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--card-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--card-y', `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+    });
+  </script>
+
+  <script src="./cursor.js" defer></script>
 </body>
 
 </html>

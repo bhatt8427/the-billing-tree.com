@@ -685,7 +685,7 @@
                                 <a href="frontend.html">Front End</a>
                                 <a href="midcycle.html">Mid Cycle</a>
                                 <a href="backend.html">Back End</a>
-                                <a href="RCM traning.html">RCM Training</a>
+                                <a href="rcm-training.html">RCM Training</a>
                         <a href="credentialing.html">Credentialing</a>
                             </div>
                         </div>
@@ -693,16 +693,16 @@
                         <a href="index.html#ai-consulting" class="home-button1 button">AI Consulting</a>
                         <a href="quote.html" class="home-button2 button">Get a fast quote</a>
             <div class="header-social-links">
-              <a href="https://www.instagram.com/billing.tree?igsh=eWh0Mmk2c3dkZzlp" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
-                <i class="fab fa-instagram"></i>
+              <a href="https://www.instagram.com/billing.tree?igsh=eWh0Mmk2c3dkZzlp" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="The Billing Tree on Instagram">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
               </a>
-              <a href="https://www.linkedin.com/company/thebillingtree/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
-                <i class="fab fa-linkedin-in"></i>
+              <a href="https://www.linkedin.com/company/thebillingtree/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="The Billing Tree on LinkedIn">
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
               </a>
             </div>                    </div>
                 </nav>
                 <!-- mobile hamburger (visible via CSS at small widths) -->
-                <button class="home-burger-menu" id="mobile-menu-open" aria-label="Open menu">
+                <button type="button" class="home-burger-menu" id="mobile-menu-open" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
                     <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <rect y="0" width="20" height="2" rx="1" fill="#122821" />
                         <rect y="6" width="20" height="2" rx="1" fill="#122821" />
@@ -713,16 +713,16 @@
         </header>
 
         <!-- Mobile menu (slides in) -->
-        <div class="home-mobile-menu" id="mobile-menu" aria-hidden="true">
+        <div class="home-mobile-menu" id="mobile-menu" aria-hidden="true" inert>
             <div class="home-top">
-                <div class="home-branding2">
-                    <a href="index.html" class="home-logo" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
-            <img src="./Img/Logo01.png" alt="The Billing Tree Logo" style="height: 45px; width: auto; object-fit: contain;">
+                <div class="home-branding2" aria-hidden="true">
+          <a href="index.html" class="home-logo" tabindex="-1" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+            <img src="./Img/Logo01.png" alt="" style="height: 45px; width: auto; object-fit: contain;">
             <span class="home-text10" style="margin-top: 0; display: block;">The Billing Tree</span>
           </a>
                 </div>
                 <div class="home-menu-close">
-                    <button id="mobile-menu-close" aria-label="Close menu">✕</button>
+                    <button type="button" id="mobile-menu-close" aria-label="Close navigation menu"><span aria-hidden="true">✕</span></button>
                 </div>
             </div>
             <nav class="mobile-links">
@@ -733,7 +733,7 @@
                         <a href="frontend.html">Front End</a>
                         <a href="midcycle.html">Mid Cycle</a>
                         <a href="backend.html">Back End</a>
-                        <a href="RCM traning.html">RCM Training</a>
+                        <a href="rcm-training.html">RCM Training</a>
                         <a href="credentialing.html">Credentialing</a>
                     </div>
                 </div>
@@ -742,11 +742,11 @@
                 <a href="quote.html" class="home-button2 button">Get a fast quote</a>
                 <a href="book-call.html" class="home-button1 button">Book a Call</a>
         <div class="header-social-links" style="margin-top: 15px; justify-content: center; margin-left: 0;">
-          <a href="https://www.instagram.com/billing.tree?igsh=eWh0Mmk2c3dkZzlp" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
-            <i class="fab fa-instagram"></i>
+          <a href="https://www.instagram.com/billing.tree?igsh=eWh0Mmk2c3dkZzlp" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="The Billing Tree on Instagram">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
           </a>
-          <a href="https://www.linkedin.com/company/thebillingtree/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
-            <i class="fab fa-linkedin-in"></i>
+          <a href="https://www.linkedin.com/company/thebillingtree/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="The Billing Tree on LinkedIn">
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
           </a>
         </div>            </nav>
         </div>
@@ -896,7 +896,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h3>Get Started Today</h3>
-                    <span class="close" onclick="closeModal()">&times;</span>
+                    <button type="button" class="close" aria-label="Close contact dialog" onclick="closeModal()" style="background:none;border:none;">&times;</button>
                 </div>
                 <div class="modal-body">
                     <p>Ready to streamline your mid-cycle process? Fill out the form below and we'll get back to you
@@ -953,8 +953,8 @@
                     const closeBtn = document.getElementById('mobile-menu-close');
                     const mobile = document.getElementById('mobile-menu');
                     if (!mobile) return;
-                    function open() { mobile.classList.add('open'); mobile.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
-                    function close() { mobile.classList.remove('open'); mobile.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+                    function open() { mobile.classList.add('open'); mobile.setAttribute('aria-hidden', 'false'); mobile.removeAttribute('inert'); openBtn && openBtn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; }
+                    function close() { mobile.classList.remove('open'); mobile.setAttribute('aria-hidden', 'true'); mobile.setAttribute('inert', ''); openBtn && openBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
                     openBtn && openBtn.addEventListener('click', open);
                     closeBtn && closeBtn.addEventListener('click', close);
 
@@ -1059,8 +1059,6 @@
             }
         });
     </script>
-    <!-- Custom Cursor -->
-  <div id="custom-cursor"></div>
   <!-- UI/UX Improvements Script -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -1087,17 +1085,6 @@
         input.addEventListener('input', () => validateInput(input));
         input.addEventListener('blur', () => validateInput(input));
       });
-      const cursor = document.getElementById('custom-cursor');
-      if (cursor && window.matchMedia("(pointer: fine)").matches) {
-        document.addEventListener('mousemove', e => {
-          cursor.style.left = e.clientX + 'px';
-          cursor.style.top = e.clientY + 'px';
-        });
-        document.querySelectorAll('a, button, input, select, textarea, .stat-number').forEach(el => {
-          el.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
-          el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
-        });
-      }
       const parallaxElements = document.querySelectorAll('[data-parallax]');
       if (parallaxElements.length > 0) {
         window.addEventListener('scroll', () => {
@@ -1141,6 +1128,7 @@
       }, 500);
     });
   </script>
+  <script src="./cursor.js" defer></script>
 </body>
 
 </html>
