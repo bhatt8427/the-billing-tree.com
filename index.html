@@ -559,14 +559,14 @@
       <h2 class="home-text34">Our Services</h2>
       <p class="services-subtitle">End-to-end Revenue Cycle Management tailored to every stage of your patient journey.</p>
 
-      <!-- Interactive RCM Stage Filter -->
-      <div class="services-filter" role="group" aria-label="Filter services by stage">
-        <button type="button" class="services-filter-btn active" data-filter="all" aria-pressed="true">All Services</button>
-        <button type="button" class="services-filter-btn" data-filter="frontend" aria-pressed="false">Front End</button>
-        <button type="button" class="services-filter-btn" data-filter="midcycle" aria-pressed="false">Mid Cycle</button>
-        <button type="button" class="services-filter-btn" data-filter="backend" aria-pressed="false">Back End</button>
-        <button type="button" class="services-filter-btn" data-filter="credentialing" aria-pressed="false">Credentialing</button>
-      </div>
+      <!-- Direct Service Page Navigation Pills -->
+      <nav class="services-filter" aria-label="Browse services">
+        <a href="#services" class="services-filter-btn active" aria-current="page">All Services</a>
+        <a href="frontend.html" class="services-filter-btn">Front End</a>
+        <a href="midcycle.html" class="services-filter-btn">Mid Cycle</a>
+        <a href="backend.html" class="services-filter-btn">Back End</a>
+        <a href="credentialing.html" class="services-filter-btn">Credentialing</a>
+      </nav>
 
       <div class="home-cards">
 
@@ -1365,32 +1365,10 @@
     });
   </script>
 
-  <!-- Interactive Services Filter & Spotlight -->
+  <!-- Interactive Services Card Spotlight -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      const filterBtns = document.querySelectorAll('.services-filter-btn');
-      const cardsGrid = document.querySelector('.home-cards');
-      const serviceCards = document.querySelectorAll('.service-card[data-category]');
-
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-          filterBtns.forEach(b => {
-            const isActive = b === btn;
-            b.classList.toggle('active', isActive);
-            b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-          });
-
-          serviceCards.forEach(card => {
-            const match = filter === 'all' || card.getAttribute('data-category') === filter;
-            card.classList.toggle('is-hidden', !match);
-          });
-
-          if (cardsGrid) {
-            cardsGrid.classList.toggle('is-filtered', filter !== 'all');
-          }
-        });
-      });
+      const serviceCards = document.querySelectorAll('.service-card');
 
       if (window.matchMedia('(pointer: fine)').matches) {
         serviceCards.forEach(card => {

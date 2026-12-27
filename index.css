@@ -1722,6 +1722,10 @@
 
 .services-filter-btn {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   border: 1px solid rgba(18, 40, 33, 0.14);
   background: rgba(255, 255, 255, 0.85);
   color: #122821;
